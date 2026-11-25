@@ -243,4 +243,5 @@ export function solapan(inicioA, finA, inicioB, finB) {
     return inicioANum < finBNum && inicioBNum < finANum;
   }
   return "Horario no válido";
+
 }
