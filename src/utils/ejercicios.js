@@ -197,37 +197,26 @@ export function buscarArtistas(artistas, texto) {
 export function duracionesEnHoras(duraciones) {
   // TODO: Usa map con una función con nombre. Convierte cada elemento con Number y divide por 60.
   // funcion con nombre que pasa a horas
-
-  /*let resultado = [];
-    for (let i = 0; i < duraciones.length; i++) {
-       resultado.push(Number(duraciones[i]) / 60);
-    }
-    return resultado;
-    */
-  function horas(duraciones){
-    return Number(duraciones)/60;
+  let horas=[];
+  for (let i = 0; i < duraciones.length; i++) {
+    horas.push(duraciones[i]/60);
   }
-
-  return duraciones.map(horas);//aplica la funcion a cada elemnto(sin parentesis para que no resultado)
+  return horas;
 }
 
 // 13. Calcular una compra.
 // Cada precio se corresponde con la cantidad de la misma posición. Devuelve el total como número, redondeado a dos decimales. Casos: 12;8;5 y 2;1;3 → 47; ambas listas vacías → 0. Longitudes distintas → 'Datos no válidos'. Los elementos serán precios no negativos y cantidades enteras no negativas.
 export function calcularCompra(precios, cantidades) {
   // TODO: Comprueba las longitudes. Usa reduce con una función con nombre, índice y acumulador inicial 0. Convierte ambos valores con Number.
-  if(precios.length !== cantidades.length){
-    return "Datos no válidos"
+  if (precios.length!== cantidades.length){
+    return "Los precios y cantidades deben tener la misma longitud"
   }
-  /*
   let total=0;
   for (let i = 0; i < precios.length; i++) {
-    let precioNum = Number(precios[i]);
-    let cantidadNum = Number(cantidades[i]);
-    total+=(precioNum*cantidadNum);
+    total+=precios[i]*cantidades[i];
   }
-  return Number(total.toFixed(2));
-   */
-
+  total=Number(total);
+  return total;
 }
 
 // 14. Detectar solapamientos.

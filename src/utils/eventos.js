@@ -52,7 +52,18 @@ export function calcularCompra(evento) {
 // Informa también del nuevo estado en eventos-estado-cancelados.
 export function alternarCancelados(evento) {
   // TODO: lee hidden, invierte su valor y actualiza el texto del botón.
-  document.getElementById('eventos-estado-cancelados').textContent = 'Ejercicio pendiente: alternarCancelados.';
+  let lista= document.getElementById("eventos-cancelados")
+  let estado =document.getElementById('eventos-estado-cancelados');
+  let boton = evento.currentTarget;
+  lista.hidden= !lista.hidden;
+  if (lista.hidden){
+    boton.textContent='Mostrar cancelados';
+    estado.textContent='Eventos cancelados ocultos';
+  }else {
+    boton.textContent='Ocultar cancelados';
+    estado.textContent='Mostrando eventos cancelados';
+  }
+
 }
 
 // 2. Lee el código del select con evento.currentTarget.value.
@@ -61,14 +72,26 @@ export function alternarCancelados(evento) {
 // Valor vacío → 'Selecciona un escenario.' Salida: eventos-escenario.
 export function seleccionarEscenario(evento) {
   // TODO: utiliza if/else o switch para elegir el mensaje.
-  document.getElementById('eventos-escenario').textContent = 'Ejercicio pendiente: seleccionarEscenario.';
+  document.getElementById('eventos-escenario');
+  let seleccionado= evento.currentTarget.value;
+  let salida= document.getElementById('eventos-escenario');
+  if (seleccionado=== 'rio'){
+    salida.textContent="Escenario Río: aforo de 500 personas.";
+  }else if (seleccionado=== 'bosque'){
+    salida.textContent="Escenario Bosque: aforo de 300 personas.";
+  }else {
+    salida.textContent="eventos-escenario";
+  }
 }
 
 // 3. Lee el valor del range y muestra el porcentaje en eventos-volumen.
 // Ejemplo: al seleccionar 75, la salida debe ser '75 %'.
 export function cambiarVolumen(evento) {
   // TODO: utiliza evento.currentTarget.value y añade el símbolo %.
-  document.getElementById('eventos-volumen').textContent = 'Ejercicio pendiente: cambiarVolumen.';
+  let salida=document.getElementById('eventos-volumen');
+  let range=evento.currentTarget.value;
+  salida.textContent=  range+'%';
+
 }
 
 // 4. Lee .checked en eventos-genero-indie, eventos-genero-rock y eventos-genero-jazz.
@@ -76,7 +99,25 @@ export function cambiarVolumen(evento) {
 // Si no hay ninguno, muestra 'Ningún género seleccionado'. Salida: eventos-generos.
 export function elegirGeneros() {
   // TODO: usa un array y un if para cada casilla.
-  document.getElementById('eventos-generos').textContent = 'Ejercicio pendiente: elegirGeneros.';
+  let salida=document.getElementById('eventos-generos');
+  let indie=document.getElementById('eventos-genero-indie');
+  let rock=document.getElementById('eventos-genero-rock');
+  let jazz=document.getElementById('eventos-genero-jazz');
+  let marcados=[];
+  if (indie.checked){
+    marcados.push("indie");
+  }
+  if (rock.checked){
+    marcados.push("rock");
+  }
+  if (jazz.checked){
+    marcados.push("jazz");
+  }
+  if (marcados.length>0){
+    salida.textContent=marcados.join(', ');
+  }else {
+    salida.textContent="Ningún género seleccionado";
+  }
 }
 
 // 5. Lee los controles nombre y cantidad de eventos-formulario-reserva.
@@ -87,12 +128,27 @@ export function reservarEntradas(evento) {
   // Evita recargar
   evento.preventDefault();
   // TODO: lee evento.currentTarget.elements, valida y muestra el resumen.
-  document.getElementById('eventos-reserva').textContent = 'Ejercicio pendiente: reservarEntradas.';
+  let salida=document.getElementById('eventos-reserva');
+  let nombre=evento.currentTarget.elements.nombre.value.trim();
+  if (nombre===null || nombre===''){
+    salida.textContent="Revisa nombre y cantidad";
+    return;
+  }
+  let cantidad=Number(evento.currentTarget.elements.cantidad.value);
+  if (!Number.isInteger(cantidad) || cantidad<1 ||cantidad>6){
+    salida.textContent="Revisa nombre y cantidad";
+    return;
+  }
+  salida.textContent="Reserva ficticia: "+nombre+", "+cantidad+" entradas."
+
 }
 
 // 6. Restablece eventos-formulario-reserva mediante reset().
 // Después vacía el textContent de eventos-reserva. Funciona aunque el 5 esté pendiente.
 export function reiniciarReserva() {
   // TODO: localiza el formulario, llama a reset y limpia la salida.
-  document.getElementById('eventos-reserva').textContent = 'Ejercicio pendiente: reiniciarReserva.';
+  let salida=document.getElementById('eventos-reserva');
+  let evento= document.getElementById("eventos-formulario-reserva");
+  evento.reset();
+  salida.textContent="";
 }
