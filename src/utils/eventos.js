@@ -151,4 +151,5 @@ export function reiniciarReserva() {
   let evento= document.getElementById("eventos-formulario-reserva");
   evento.reset();
   salida.textContent="";
+
 }
