@@ -18,7 +18,12 @@ function App({ datosPagina }) {
   // 3. Añade su enlace al menú y compara ruta para aplicar la clase activo.
   switch (ruta) {
     case '/':
-      pagina = <Inicio />;
+      pagina = (
+          <Inicio
+            grupos={datosPagina.grupos}
+            agenda={datosPagina.agenda}
+          />
+      );
       break;
     case '/js-basico':
       pagina = <JsBasico />;
@@ -30,7 +35,13 @@ function App({ datosPagina }) {
       pagina = <Cartel grupos={datosPagina.grupos} />;
       break;
     case '/agenda':
-      pagina = <Agenda />;
+      pagina = (
+          <Agenda
+            actuaciones={datosPagina.agenda.actuaciones}
+            fechas={datosPagina.agenda.fechas}
+            escenarios={datosPagina.agenda.escenarios}
+          />
+      );
       break;
     case '/detalle':
       pagina = <DetalleGrupo grupo={datosPagina.grupo} />;

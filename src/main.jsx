@@ -22,6 +22,13 @@ if (window.location.pathname === '/detalle') {
     datosPagina.grupo = null;
     if (id) datosPagina.grupo = await apiFestival.obtenerGrupo(id);
 }
+if (window.location.pathname === '/agenda') {
+    datosPagina.agenda = await apiFestival.listarAgenda();
+}
+if (window.location.pathname === '/') {
+    datosPagina.grupos = await apiFestival.listarGrupos();
+    datosPagina.agenda = await apiFestival.listarAgenda();
+}
 root.render(
     <StrictMode>
         <App datosPagina={datosPagina} />
