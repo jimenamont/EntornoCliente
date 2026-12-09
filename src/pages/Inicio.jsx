@@ -1,5 +1,5 @@
 // Este componente describe el contenido de Inicio.
-export default function Inicio() {
+export default function Inicio({grupos,agenda}) {
   return (
     <>
       <section aria-labelledby="saludo">
@@ -32,6 +32,15 @@ export default function Inicio() {
           <li><code>Inicio.jsx</code> describe el contenido de esta página.</li>
           <li><code>index.css</code> define sus colores, espacios y tipografía.</li>
         </ol>
+      </section>
+      <section className="tarjeta-js">
+        <h2>El festival en cifras</h2>
+        <ul class="lista-festival">
+          <li>Grupos: {grupos.length}</li>
+          <li>Actuaciones: {agenda.actuaciones.length}</li>
+          <li>Fechas: {agenda.fechas.length}</li>
+          <li>Escenarios: {agenda.escenarios.length}</li>
+        </ul>
       </section>
     </>
   );
