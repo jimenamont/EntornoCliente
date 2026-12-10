@@ -7,6 +7,7 @@ export default function Escenarios({ agenda }) {
         <section>
           <h1>Programación por escenarios</h1>
           <div className="rejilla-js">
+              {escenarios}
           </div>
         </section>
     );

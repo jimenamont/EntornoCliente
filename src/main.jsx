@@ -28,6 +28,7 @@ if (window.location.pathname === '/detalle') {
 
 }
 if (window.location.pathname === '/agenda') {
+    datosPagina.grupos = await apiFestival.listarGrupos();
     datosPagina.agenda = await apiFestival.listarAgenda();
 }
 if (window.location.pathname === '/') {

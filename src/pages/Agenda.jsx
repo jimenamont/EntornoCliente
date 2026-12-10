@@ -1,12 +1,12 @@
 import * as React from 'react';
 import * as elementosUi from '../utils/elementosUi.jsx';
 
-export default function Agenda({ actuaciones, fechas, escenarios }) {
+export default function Agenda({ actuaciones, fechas, escenarios, grupos }) {
   const [fecha, setFecha] = React.useState('');
   const [escenario, setEscenario] = React.useState('');
   const [orden, setOrden] = React.useState('asc');
   const [favoritas, setFavoritas] = React.useState([]);
-  const [Grupo, setGrupo] = React.useState([]);
+  const [grupo, setGrupo] = React.useState('');
 
   function cambiarFecha(evento) {
     setFecha(evento.target.value);
@@ -20,8 +20,8 @@ export default function Agenda({ actuaciones, fechas, escenarios }) {
     setOrden(evento.target.value);
   }
   function cambiarGrupo(evento) {
-      setGrupo(evento.target.value);
-    }
+    setGrupo(evento.target.value);
+  }
 
   function marcarFavorita(evento) {
     // dataset devuelve texto. Los identificadores de la agenda son números.
@@ -62,7 +62,7 @@ export default function Agenda({ actuaciones, fechas, escenarios }) {
         <label>Grupo
           <select value={grupo} onChange={cambiarGrupo}>
             <option value="">Todos los Grupos</option>
-            {elementosUi.crearOpciones(grupo)}
+            {elementosUi.crearOpciones(grupos)}
           </select>
         </label>
 
@@ -98,7 +98,7 @@ function obtenerActuacionesVisibles(actuaciones, fecha, escenario, orden, grupo)
   for (const actuacion of actuaciones) {
     if (fecha !== '' && actuacion.fecha !== fecha) continue;
     if (escenario !== '' && actuacion.escenario !== escenario) continue;
-    if (!actuacion.grupo.toLowerCase().includes(grupo.trim().toLowerCase())) continue;
+    if (grupo !== '' && actuacion.grupo !== grupo) continue;
     visibles.push(actuacion);
   }
 

@@ -80,10 +80,11 @@ export function crearFilasActuacionesGrupo(actuaciones, grupoId) {
 export function crearFilasEscenarios(agenda) {
     const filas = [];
        for (const escenario of agenda.escenarios) {
-           const actuaciones = crearFilasActuacionesEscenario(agenda.actuaciones, escenario.id);
+           const nombreEscenario = typeof escenario === 'string' ? escenario : escenario.nombre;
+           const actuaciones = crearFilasActuacionesEscenario(agenda.actuaciones, nombreEscenario);
            filas.push(
-               <section className="tarjeta-js">
-                 <h2>{escenario.nombre}</h2>
+               <section key={nombreEscenario} className="tarjeta-js">
+                 <h2>{nombreEscenario}</h2>
                  <p>{actuaciones.length + ' actuaciones'}</p>
                  <ul className="lista-festival">
                      {actuaciones}
@@ -93,15 +94,16 @@ export function crearFilasEscenarios(agenda) {
        }
     return filas;
 }
+
 export function crearFilasActuacionesEscenario(actuaciones, escenario) {
     const filas = [];
        for (const actuacion of actuaciones) {
-           if(actuacion.escenario.id === escenario){
+           if (actuacion.escenario === escenario) {
                 filas.push(
-                    <li className="fila-agenda">
+                    <li key={actuacion.id} className="fila-agenda">
                       <div>
                         <strong>{actuacion.grupo}</strong>
-                        <p>{actuacion.fecha+' . '+ actuacion.hora}</p>
+                        <p>{actuacion.fecha + ' · ' + actuacion.hora}</p>
                       </div>
                     </li>
                 );

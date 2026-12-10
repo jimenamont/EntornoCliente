@@ -41,6 +41,7 @@ function App({ datosPagina }) {
             actuaciones={datosPagina.agenda.actuaciones}
             fechas={datosPagina.agenda.fechas}
             escenarios={datosPagina.agenda.escenarios}
+            grupos={datosPagina.grupos}
           />
       );
       break;
