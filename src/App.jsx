@@ -4,6 +4,7 @@ import Eventos from './pages/Eventos.jsx';
 import Cartel from './pages/Cartel.jsx';
 import Agenda from './pages/Agenda.jsx';
 import DetalleGrupo from './pages/DetalleGrupo.jsx';
+import Escenarios from './pages/Escenarios.jsx';
 // Un componente es una función que devuelve una descripción de la interfaz.
 // Su nombre empieza por mayúscula para que React lo reconozca como componente.
 function App({ datosPagina }) {
@@ -44,8 +45,20 @@ function App({ datosPagina }) {
       );
       break;
     case '/detalle':
-      pagina = <DetalleGrupo grupo={datosPagina.grupo} />;
+      pagina = (
+          <DetalleGrupo
+             grupo={datosPagina.grupo}
+             agenda={datosPagina.agenda}
+          />
+      );
       break;
+      case '/escenarios':
+            pagina = (
+                <Escenarios
+                   agenda={datosPagina.agenda}
+                />
+            );
+            break;
     default:
       ruta = '/';
       pagina = <Inicio />;
@@ -68,6 +81,7 @@ function App({ datosPagina }) {
           <a href="/eventos" className={ruta === '/eventos' ? 'activo' : ''}>Eventos</a>
           <a href="/cartel" className={ruta === '/cartel' ? 'activo' : ''}>Cartel</a>
           <a href="/agenda" className={ruta === '/agenda' ? 'activo' : ''}>Agenda</a>
+          <a href="/escenarios" className={ruta === '/escenarios' ? 'activo' : ''}>Escenarios</a>
         </nav>
       </header>
 

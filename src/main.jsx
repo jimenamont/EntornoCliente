@@ -20,13 +20,21 @@ if (window.location.pathname === '/detalle') {
     const parametros = new URLSearchParams(window.location.search);
     const id = parametros.get('id');
     datosPagina.grupo = null;
-    if (id) datosPagina.grupo = await apiFestival.obtenerGrupo(id);
+
+    if (id){
+        datosPagina.grupo = await apiFestival.obtenerGrupo(id);
+    }
+    datosPagina.agenda = await apiFestival.listarAgenda();
+
 }
 if (window.location.pathname === '/agenda') {
     datosPagina.agenda = await apiFestival.listarAgenda();
 }
 if (window.location.pathname === '/') {
     datosPagina.grupos = await apiFestival.listarGrupos();
+    datosPagina.agenda = await apiFestival.listarAgenda();
+}
+if (window.location.pathname === '/escenarios') {
     datosPagina.agenda = await apiFestival.listarAgenda();
 }
 root.render(

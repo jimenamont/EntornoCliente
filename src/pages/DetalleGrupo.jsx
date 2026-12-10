@@ -1,6 +1,6 @@
 import * as elementosUi from '../utils/elementosUi.jsx';
 
-export default function DetalleGrupo({ grupo }) {
+export default function DetalleGrupo({ grupo , agenda, grupoId }) {
     if (grupo === null) {
         return (
             <section>
@@ -10,6 +10,7 @@ export default function DetalleGrupo({ grupo }) {
         );
     }
     const filas = elementosUi.crearFilasIntegrantes(grupo.integrantes);
+    const actuaciones = elementosUi.crearFilasActuacionesGrupo(agenda.actuaciones, grupoId);
 
     return (
         <section>
@@ -21,8 +22,15 @@ export default function DetalleGrupo({ grupo }) {
                 <p className="introduccion">{grupo.descripcion}</p>
                 <h2>Integrantes</h2>
                 <ul>{filas}</ul>
+                <section className="tarjeta-js">
+                  <h2>Actuaciones del grupo</h2>
+                  <ul className="lista-festival">
+                    {actuaciones}
+                  </ul>
+                </section>
             </div>
             <a className="enlace-festival" href="/cartel">Volver al cartel</a>
         </section>
+
     );
 }

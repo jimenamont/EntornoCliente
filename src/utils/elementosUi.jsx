@@ -42,18 +42,70 @@ export function crearOpciones(opciones) {
   return filas;
 }
 
-export function crearFilasActuaciones(actuaciones) {
+export function crearFilasActuaciones(actuaciones, favoritas, marcarFavorita) {
   const filas = [];
   for (const actuacion of actuaciones) {
+    const esFavorita = favoritas.includes(actuacion.id);
     filas.push(
-      <li key={actuacion.id} className="tarjeta-js fila-agenda">
+      <li key={actuacion.id} className={'tarjeta-js fila-agenda' + (esFavorita ? ' actuacion-favorita' : '')}>
         <div>
           <strong>{actuacion.grupo}</strong>
           <p>{actuacion.fecha} · {actuacion.hora} · {actuacion.escenario}</p>
         </div>
+        <button type="button"
+          data-id={actuacion.id}
+          onClick={marcarFavorita}>
+          {esFavorita ? 'Quitar de favoritos' : 'Añadir a favoritos'}
+        </button>
       </li>
     );
   }
-
   return filas;
+}
+
+export function crearFilasActuacionesGrupo(actuaciones, grupoId) {
+    const filas = [];
+      for (const actuacion of actuaciones) {
+        if (actuacion.grupo.id === grupoId){
+            filas.push(
+                <li className="fila-agenda">
+                    <p>{actuacion.fecha + ' . '+ actuacion.hora+' . '+actuacion.escenario }</p>
+                </li>
+            );
+        }
+      }
+    return filas;
+}
+
+export function crearFilasEscenarios(agenda) {
+    const filas = [];
+       for (const escenario of agenda.escenarios) {
+           const actuaciones = crearFilasActuacionesEscenario(agenda.actuaciones, escenario.id);
+           filas.push(
+               <section className="tarjeta-js">
+                 <h2>{escenario.nombre}</h2>
+                 <p>{actuaciones.length + ' actuaciones'}</p>
+                 <ul className="lista-festival">
+                     {actuaciones}
+                 </ul>
+               </section>
+           );
+       }
+    return filas;
+}
+export function crearFilasActuacionesEscenario(actuaciones, escenario) {
+    const filas = [];
+       for (const actuacion of actuaciones) {
+           if(actuacion.escenario.id === escenario){
+                filas.push(
+                    <li className="fila-agenda">
+                      <div>
+                        <strong>{actuacion.grupo}</strong>
+                        <p>{actuacion.fecha+' . '+ actuacion.hora}</p>
+                      </div>
+                    </li>
+                );
+           }
+       }
+    return filas;
 }
